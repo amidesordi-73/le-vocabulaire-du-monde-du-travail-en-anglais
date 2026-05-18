@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-site – Vocabulaire du travail en anglais</title>
+  <style>
+    :root{
+      --blue:#1f4f8f;
+      --blue2:#2f80ed;
+      --green:#12a879;
+      --navy:#0f172a;
+      --cyan:#0891b2;
+      --gold:#ffd36e;
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#667085;
+      --line:#d9e3f0;
+      --ok:#157347;
+      --bad:#b42318;
+      --shadow:0 16px 35px rgba(31,79,143,.14);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47,128,237,.18), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(8,145,178,.12), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 46%, #eef4fb 100%);
+      line-height:1.55;
+    }
+
+    header{
+      background:linear-gradient(125deg, var(--navy), var(--blue) 55%, var(--cyan));
+      color:white;
+      padding:34px 18px 46px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    header::after{
+      content:"WORK";
+      position:absolute;
+      right:4vw;
+      top:32px;
+      font-size:10rem;
+      line-height:1;
+      opacity:.08;
+      transform:rotate(-8deg);
+      font-weight:900;
+      letter-spacing:.08em;
+    }
+
+    .wrap{
+      width:min(1180px, calc(100% - 28px));
+      margin:auto;
+      position:relative;
+      z-index:1;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:26px;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      background:white;
+      color:var(--blue);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      box-shadow:0 10px 20px rgba(0,0,0,.14);
+    }
+
+    .brand strong{font-size:1.05rem}
+    .brand span{opacity:.9;font-size:.95rem}
+
+    h1{
+      font-size:clamp(2rem, 5vw, 4rem);
+      line-height:1.04;
+      margin:0 0 14px;
+      max-width:980px;
+    }
+
+    .subtitle{
+      font-size:1.16rem;
+      max-width:930px;
+      opacity:.96;
+      margin:0 0 25px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .btn, button{
+      border:0;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s transform, .2s box-shadow, .2s background;
+      font-size:.95rem;
+      font-family:inherit;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      text-decoration:none;
+    }
+
+    .btn-primary{
+      background:white;
+      color:var(--blue);
+      box-shadow:0 10px 20px rgba(0,0,0,.13);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.18);
+      color:white;
+      border:1px solid rgba(255,255,255,.34);
+    }
+
+    .btn:hover, button:hover{
+      transform:translateY(-1px);
+      box-shadow:0 8px 18px rgba(31,79,143,.18);
+    }
+
+    main{padding:28px 0 54px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    aside{
+      position:sticky;
+      top:14px;
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    aside h2{
+      font-size:1.05rem;
+      margin:0 0 12px;
+      color:var(--blue);
+    }
+
+    .toc{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:18px;
+      max-height:54vh;
+      overflow:auto;
+      padding-right:4px;
+    }
+
+    .toc a{
+      text-decoration:none;
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      background:#f8fbff;
+      border:1px solid transparent;
+      font-weight:700;
+      font-size:.92rem;
+    }
+
+    .toc a:hover{
+      border-color:#bcd3f5;
+      color:var(--blue);
+    }
+
+    .toolbox{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .toolbox input, select, textarea{
+      width:100%;
+      border:1px solid var(--line);
+      padding:12px 14px;
+      border-radius:14px;
+      font-size:.95rem;
+      outline:none;
+      font-family:inherit;
+      background:white;
+    }
+
+    textarea{min-height:88px; resize:vertical}
+
+    .toolbox input:focus, select:focus, textarea:focus{
+      border-color:var(--blue2);
+      box-shadow:0 0 0 4px rgba(47,128,237,.12);
+    }
+
+    .content{
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .intro, .panel{padding:26px}
+
+    .intro h2, section h2{
+      margin:0 0 10px;
+      color:var(--blue);
+      font-size:1.55rem;
+    }
+
+    .intro p{margin:0 0 12px}
+
+    .badges{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .badge{
+      background:#edf5ff;
+      color:var(--blue);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.88rem;
+    }
+
+    .section-head{
+      padding:22px 24px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      background:linear-gradient(180deg, #ffffff, #f9fcff);
+    }
+
+    .section-head p{
+      margin:4px 0 0;
+      color:var(--muted);
+    }
+
+    .count{
+      white-space:nowrap;
+      background:var(--gold);
+      color:#493100;
+      border-radius:999px;
+      padding:7px 11px;
+      font-weight:900;
+      font-size:.9rem;
+    }
+
+    .vocab-table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    .vocab-table th{
+      background:#f0f6ff;
+      color:var(--blue);
+      text-align:left;
+      padding:13px 16px;
+      font-size:.92rem;
+      border-bottom:1px solid var(--line);
+    }
+
+    .vocab-table td{
+      padding:13px 16px;
+      border-bottom:1px solid #edf2f7;
+      vertical-align:middle;
+    }
+
+    .vocab-table tr:last-child td{border-bottom:0}
+
+    .en{
+      font-weight:900;
+      color:#111827;
+    }
+
+    .fr{color:#374151}
+
+    .audio-cell{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+    }
+
+    .sound{
+      padding:8px 10px;
+      border-radius:12px;
+      background:#edf5ff;
+      color:var(--blue);
+      border:1px solid #cfe0f7;
+      font-weight:900;
+    }
+
+    .sound.frbtn{
+      background:#ecfdf5;
+      color:#08765a;
+      border-color:#b7ead7;
+    }
+
+    .dialogue-controls, .quiz-controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .dialogue-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .line{
+      display:grid;
+      grid-template-columns:130px 1fr auto;
+      gap:12px;
+      align-items:start;
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .speaker{
+      font-weight:900;
+      color:var(--blue);
+    }
+
+    .line-text strong{
+      display:block;
+      margin-bottom:5px;
+    }
+
+    .line-text span{
+      display:block;
+      color:var(--muted);
+    }
+
+    .scenario-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .scenario{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:200px;
+    }
+
+    .scenario h3{
+      margin:0;
+      color:var(--blue);
+      font-size:1.05rem;
+    }
+
+    .scenario p{margin:0;color:var(--muted)}
+
+    .builder{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .field.full{grid-column:1 / -1}
+
+    .field label{
+      font-weight:900;
+      color:var(--blue);
+    }
+
+    .output{
+      background:#0f172a;
+      color:white;
+      border-radius:18px;
+      padding:18px;
+      white-space:pre-wrap;
+      min-height:210px;
+      overflow:auto;
+      border:1px solid rgba(255,255,255,.1);
+      margin-top:16px;
+    }
+
+    .copy-note{
+      color:var(--muted);
+      font-weight:800;
+      margin-top:8px;
+      min-height:24px;
+    }
+
+    .quiz-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .question{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      min-height:170px;
+    }
+
+    .question h3{margin:0 0 10px;color:var(--blue)}
+
+    .answer-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .answer{
+      text-align:left;
+      background:white;
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      font-weight:800;
+    }
+
+    .answer.correct{
+      background:#e8f7ef;
+      border-color:#a6dfbf;
+      color:var(--ok);
+    }
+
+    .answer.wrong{
+      background:#fff1f0;
+      border-color:#ffc7c1;
+      color:var(--bad);
+    }
+
+    .blue-button{
+      background:var(--blue);
+      color:white;
+    }
+
+    .green-button{
+      background:var(--green);
+      color:white;
+    }
+
+    .cyan-button{
+      background:var(--cyan);
+      color:white;
+    }
+
+    .light-button{
+      background:#eef4fb;
+      color:var(--blue);
+      border:1px solid #d4e4f7;
+    }
+
+    .result{
+      margin-top:14px;
+      font-weight:900;
+      color:var(--blue);
+      min-height:24px;
+    }
+
+    .flashcards{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .flashcard{
+      min-height:145px;
+      perspective:1000px;
+      cursor:pointer;
+    }
+
+    .flash-inner{
+      width:100%;
+      height:100%;
+      min-height:145px;
+      position:relative;
+      transform-style:preserve-3d;
+      transition: transform .5s;
+    }
+
+    .flashcard.flipped .flash-inner{
+      transform:rotateY(180deg);
+    }
+
+    .flash-front, .flash-back{
+      position:absolute;
+      inset:0;
+      backface-visibility:hidden;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#f8fbff;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .flash-front strong, .flash-back strong{
+      font-size:1.02rem;
+    }
+
+    .flash-back{
+      transform:rotateY(180deg);
+      background:#ecfdf5;
+    }
+
+    .hidden{display:none !important}
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:30px 10px;
+      border-top:1px solid var(--line);
+      background:white;
+    }
+
+    @media (max-width:970px){
+      .grid{grid-template-columns:1fr}
+      aside{position:relative; top:0}
+      .quiz-box, .builder{grid-template-columns:1fr}
+      .scenario-grid{grid-template-columns:1fr}
+      .flashcards{grid-template-columns:1fr 1fr}
+      .line{grid-template-columns:1fr}
+    }
+
+    @media (max-width:640px){
+      .vocab-table, .vocab-table tbody, .vocab-table tr, .vocab-table td, .vocab-table th{
+        display:block;
+      }
+
+      .vocab-table thead{display:none}
+
+      .vocab-table tr{
+        border-bottom:1px solid var(--line);
+        padding:10px 0;
+      }
+
+      .vocab-table td{
+        border-bottom:0;
+        padding:7px 16px;
+      }
+
+      .vocab-table td::before{
+        content:attr(data-label);
+        display:block;
+        font-size:.76rem;
+        text-transform:uppercase;
+        letter-spacing:.06em;
+        color:var(--muted);
+        font-weight:900;
+        margin-bottom:3px;
+      }
+
+      .flashcards{grid-template-columns:1fr}
+    }
+
+    @media print{
+      header, aside, #quiz, #flashcards, footer, .quiz-controls, .dialogue-controls, .sound{display:none}
+      body{background:white}
+      .grid{display:block}
+      .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+                  <strong>MY-CUP-OF-T</strong><br>
+          <span>Mini-site pédagogique – Anglais professionnel</span>
+        </div>
+      </div>
+
+      <h1>Le vocabulaire du travail en anglais</h1>
+      <p class="subtitle">
+        Un mini-site pour apprendre le vocabulaire utile au monde du travail :
+        recrutement, qualités, diplômes, salaire, carrière, temps de travail, métiers et secteurs professionnels.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#recruitment">Commencer la fiche</a>
+        <a class="btn btn-secondary" href="#dialogues">Écouter les dialogues</a>
+        <a class="btn btn-secondary" href="#builder">Créer une phrase</a>
+        <a class="btn btn-secondary" href="#quiz">Faire le quiz</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <aside aria-label="Navigation du mini-site">
+      <h2>Table des matières</h2>
+      <nav class="toc">
+        <a href="#recruitment">1. Recrutement</a>
+        <a href="#qualities">2. Qualités</a>
+        <a href="#qualifications">3. Diplômes</a>
+        <a href="#salary">4. Salaire</a>
+        <a href="#career">5. Carrière</a>
+        <a href="#working_time">6. Temps de travail</a>
+        <a href="#jobs">7. Métiers</a>
+        <a href="#domains">8. Domaines</a>
+        <a href="#work_phrases">9. Phrases utiles</a>
+        <a href="#dialogues">10. Dialogues</a>
+        <a href="#scenarios">11. Mises en situation</a>
+        <a href="#builder">12. Générateur</a>
+        <a href="#quiz">13. Quiz</a>
+        <a href="#flashcards">14. Cartes mémo</a>
+      </nav>
+
+      <div class="toolbox">
+        <label for="search"><strong>Rechercher un mot</strong></label>
+        <input id="search" type="search" placeholder="Ex. salary, entretien, secrétaire..." />
+        <button class="light-button" onclick="resetSearch()">Tout afficher</button>
+        <button class="light-button" onclick="window.print()">Imprimer la fiche</button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <article class="card intro">
+        <h2>Objectif pédagogique</h2>
+        <p>
+          Cette ressource aide les stagiaires à parler du monde du travail en anglais :
+          chercher un emploi, présenter ses qualités, expliquer son diplôme, parler de salaire,
+          de contrat, d’horaires et de métiers du tertiaire.
+        </p>
+        <p>
+          Cliquez sur <strong>EN</strong> pour écouter la prononciation anglaise, ou sur
+          <strong>FR</strong> pour entendre la traduction française.
+        </p>
+        <div class="badges">
+          <span class="badge">Niveau A2-B1</span>
+          <span class="badge">Anglais professionnel</span>
+          <span class="badge">Audio intégré</span>
+          <span class="badge">Quiz + dialogues</span>
+        </div>
+      </article>
+
+      <section class="card" id="recruitment"></section>
+      <section class="card" id="qualities"></section>
+      <section class="card" id="qualifications"></section>
+      <section class="card" id="salary"></section>
+      <section class="card" id="career"></section>
+      <section class="card" id="working_time"></section>
+      <section class="card" id="jobs"></section>
+      <section class="card" id="domains"></section>
+      <section class="card" id="work_phrases"></section>
+
+      <section class="card panel" id="dialogues">
+        <h2>10. Dialogues professionnels à écouter</h2>
+        <p>Choisissez une situation : entretien, salaire ou organisation du temps de travail.</p>
+        <div class="dialogue-controls">
+          <button class="blue-button" data-dialogue="interview">Entretien</button>
+          <button class="green-button" data-dialogue="salary">Salaire</button>
+          <button class="cyan-button" data-dialogue="workday">Horaires</button>
+          <button class="light-button" onclick="stopAudio()">Stop audio</button>
+        </div>
+        <div class="dialogue-controls">
+          <button class="sound" id="play-dialogue-en">🔊 Écouter le dialogue EN</button>
+          <button class="sound frbtn" id="play-dialogue-fr">🔊 Écouter la traduction FR</button>
+        </div>
+        <div class="result" id="dialogue-title"></div>
+        <div class="dialogue-list" id="dialogue-list"></div>
+      </section>
+
+      <section class="card panel" id="scenarios">
+        <h2>11. Mises en situation</h2>
+        <p>Trois activités orales pour travailler le vocabulaire du travail en contexte.</p>
+        <div class="scenario-grid" id="scenario-list"></div>
+      </section>
+
+      <section class="card panel" id="builder">
+        <h2>12. Générateur de phrase professionnelle</h2>
+        <p>Choisissez une intention, ajoutez vos informations, puis générez une phrase en anglais.</p>
+        <div class="builder">
+          <div class="field">
+            <label for="bIntent">Intention</label>
+            <select id="bIntent">
+              <option value="apply">Postuler</option>
+              <option value="experience">Présenter son expérience</option>
+              <option value="qualities">Présenter ses qualités</option>
+              <option value="salary">Parler du salaire</option>
+              <option value="hours">Demander les horaires</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bTopic">Poste / domaine</label>
+            <input id="bTopic" value="administrative assistant" />
+          </div>
+          <div class="field full">
+            <label for="bExtra">Détail à intégrer</label>
+            <textarea id="bExtra">five years of experience in customer service</textarea>
+          </div>
+        </div>
+        <div class="quiz-controls">
+          <button class="blue-button" onclick="buildSentence()">Générer la phrase</button>
+          <button class="sound" onclick="speakBuiltSentence()">🔊 Écouter EN</button>
+          <button class="green-button" onclick="copyBuiltSentence()">Copier la phrase</button>
+        </div>
+        <div class="output" id="built-sentence"></div>
+        <div class="copy-note" id="copy-note"></div>
+      </section>
+
+      <section class="card panel" id="quiz">
+        <h2>13. Quiz rapide</h2>
+        <p>Lisez le mot ou la phrase en anglais, puis choisissez la bonne traduction française.</p>
+        <div class="quiz-box">
+          <div class="question">
+            <h3>Question</h3>
+            <p id="quiz-question">Cliquez sur “Nouvelle question”.</p>
+            <div class="quiz-controls">
+              <button class="sound" id="listen-question" type="button">🔊 Écouter EN</button>
+            </div>
+          </div>
+          <div class="question">
+            <h3>Réponses</h3>
+            <div class="answer-list" id="answers"></div>
+          </div>
+        </div>
+        <div class="quiz-controls">
+          <button class="blue-button" onclick="newQuestion()">Nouvelle question</button>
+          <button class="green-button" onclick="resetQuiz()">Recommencer le score</button>
+        </div>
+        <div class="result" id="quiz-result"></div>
+      </section>
+
+      <section class="card panel" id="flashcards">
+        <h2>14. Cartes mémo</h2>
+        <p>Cliquez sur une carte pour retourner la traduction.</p>
+        <div class="flashcards" id="flash-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Mini-site pédagogique original – Avenir Pro Formations – Vocabulaire du travail en anglais.
+  </footer>
+
+  <script>
+    const categories = {
+      "recruitment": {
+            "title": "1. Recrutement et recherche d’emploi",
+            "description": "Les mots essentiels pour chercher un emploi, postuler et passer un entretien.",
+            "items": [
+                  {
+                        "en": "a job",
+                        "fr": "un emploi"
+                  },
+                  {
+                        "en": "a job interview",
+                        "fr": "un entretien d’embauche"
+                  },
+                  {
+                        "en": "an application form",
+                        "fr": "un dossier de candidature"
+                  },
+                  {
+                        "en": "an interview",
+                        "fr": "un entretien"
+                  },
+                  {
+                        "en": "to be interviewed",
+                        "fr": "passer un entretien"
+                  },
+                  {
+                        "en": "to hire",
+                        "fr": "embaucher"
+                  },
+                  {
+                        "en": "to look for a job",
+                        "fr": "chercher un travail"
+                  },
+                  {
+                        "en": "to apply for a job",
+                        "fr": "postuler à un emploi"
+                  },
+                  {
+                        "en": "an applicant",
+                        "fr": "un candidat"
+                  },
+                  {
+                        "en": "a job applicant",
+                        "fr": "un candidat à l’embauche"
+                  },
+                  {
+                        "en": "to post a job",
+                        "fr": "publier une offre d’emploi"
+                  },
+                  {
+                        "en": "a job vacancy",
+                        "fr": "une offre d’emploi / un poste vacant"
+                  },
+                  {
+                        "en": "a job opening",
+                        "fr": "un poste à pourvoir"
+                  },
+                  {
+                        "en": "to fill a position",
+                        "fr": "pourvoir un poste"
+                  },
+                  {
+                        "en": "to land a job",
+                        "fr": "obtenir un emploi"
+                  },
+                  {
+                        "en": "a job description",
+                        "fr": "une fiche de poste"
+                  },
+                  {
+                        "en": "a shortlist",
+                        "fr": "une liste de candidats présélectionnés"
+                  },
+                  {
+                        "en": "to shortlist",
+                        "fr": "présélectionner"
+                  },
+                  {
+                        "en": "a recruitment agency",
+                        "fr": "un cabinet de recrutement"
+                  },
+                  {
+                        "en": "human resources",
+                        "fr": "les ressources humaines"
+                  }
+            ]
+      },
+      "qualities": {
+            "title": "2. Qualités professionnelles",
+            "description": "Les adjectifs utiles pour parler de son profil dans un CV ou un entretien.",
+            "items": [
+                  {
+                        "en": "adaptable",
+                        "fr": "adaptable"
+                  },
+                  {
+                        "en": "capable",
+                        "fr": "capable"
+                  },
+                  {
+                        "en": "confident",
+                        "fr": "confiant"
+                  },
+                  {
+                        "en": "conscientious",
+                        "fr": "consciencieux"
+                  },
+                  {
+                        "en": "honest",
+                        "fr": "honnête"
+                  },
+                  {
+                        "en": "ambitious",
+                        "fr": "ambitieux"
+                  },
+                  {
+                        "en": "enthusiastic",
+                        "fr": "enthousiaste"
+                  },
+                  {
+                        "en": "self-sufficient",
+                        "fr": "autonome"
+                  },
+                  {
+                        "en": "independent",
+                        "fr": "indépendant"
+                  },
+                  {
+                        "en": "creative",
+                        "fr": "créatif"
+                  },
+                  {
+                        "en": "efficient",
+                        "fr": "efficace"
+                  },
+                  {
+                        "en": "reliable",
+                        "fr": "fiable"
+                  },
+                  {
+                        "en": "motivated",
+                        "fr": "motivé"
+                  },
+                  {
+                        "en": "hard-working",
+                        "fr": "travailleur"
+                  },
+                  {
+                        "en": "punctual",
+                        "fr": "ponctuel"
+                  },
+                  {
+                        "en": "able to work under pressure",
+                        "fr": "capable de travailler sous pression"
+                  },
+                  {
+                        "en": "good at listening",
+                        "fr": "à l’écoute"
+                  },
+                  {
+                        "en": "attention to detail",
+                        "fr": "attention aux détails"
+                  },
+                  {
+                        "en": "teamwork",
+                        "fr": "travail d’équipe"
+                  },
+                  {
+                        "en": "time management",
+                        "fr": "gestion du temps"
+                  }
+            ]
+      },
+      "qualifications": {
+            "title": "3. Diplômes et compétences",
+            "description": "Les équivalences et formulations à connaître pour présenter son parcours.",
+            "items": [
+                  {
+                        "en": "degree",
+                        "fr": "diplôme"
+                  },
+                  {
+                        "en": "high-school diploma",
+                        "fr": "baccalauréat / diplôme de fin d’études secondaires"
+                  },
+                  {
+                        "en": "two-year technical degree",
+                        "fr": "BTS / diplôme technique en deux ans"
+                  },
+                  {
+                        "en": "Bachelor’s degree",
+                        "fr": "licence"
+                  },
+                  {
+                        "en": "Master’s degree",
+                        "fr": "master"
+                  },
+                  {
+                        "en": "PhD",
+                        "fr": "doctorat"
+                  },
+                  {
+                        "en": "business school",
+                        "fr": "école de commerce"
+                  },
+                  {
+                        "en": "engineering school",
+                        "fr": "école d’ingénieurs"
+                  },
+                  {
+                        "en": "with honors",
+                        "fr": "avec mention"
+                  },
+                  {
+                        "en": "major",
+                        "fr": "matière dominante / spécialité"
+                  },
+                  {
+                        "en": "language skills",
+                        "fr": "compétences linguistiques"
+                  },
+                  {
+                        "en": "bilingual",
+                        "fr": "bilingue"
+                  },
+                  {
+                        "en": "fluent in English",
+                        "fr": "anglais courant"
+                  },
+                  {
+                        "en": "native language",
+                        "fr": "langue maternelle"
+                  },
+                  {
+                        "en": "professional skills",
+                        "fr": "compétences professionnelles"
+                  },
+                  {
+                        "en": "expertise in something",
+                        "fr": "expertise dans un domaine"
+                  },
+                  {
+                        "en": "to be qualified for a job",
+                        "fr": "être qualifié pour un poste"
+                  },
+                  {
+                        "en": "training course",
+                        "fr": "formation"
+                  },
+                  {
+                        "en": "certificate",
+                        "fr": "certificat"
+                  },
+                  {
+                        "en": "internship agreement",
+                        "fr": "convention de stage"
+                  }
+            ]
+      },
+      "salary": {
+            "title": "4. Salaire, paie et avantages",
+            "description": "Le vocabulaire pour parler de rémunération, primes et congés.",
+            "items": [
+                  {
+                        "en": "salary",
+                        "fr": "salaire mensuel ou annuel"
+                  },
+                  {
+                        "en": "wages",
+                        "fr": "salaire journalier ou hebdomadaire"
+                  },
+                  {
+                        "en": "pay slip",
+                        "fr": "bulletin de salaire"
+                  },
+                  {
+                        "en": "attractive salary",
+                        "fr": "salaire motivant"
+                  },
+                  {
+                        "en": "basic salary",
+                        "fr": "salaire de base"
+                  },
+                  {
+                        "en": "gross salary",
+                        "fr": "salaire brut"
+                  },
+                  {
+                        "en": "net salary",
+                        "fr": "salaire net"
+                  },
+                  {
+                        "en": "pay rise",
+                        "fr": "augmentation de salaire"
+                  },
+                  {
+                        "en": "fixed salary",
+                        "fr": "salaire fixe"
+                  },
+                  {
+                        "en": "to be well paid",
+                        "fr": "être bien payé"
+                  },
+                  {
+                        "en": "to be badly paid",
+                        "fr": "être mal payé"
+                  },
+                  {
+                        "en": "to be paid by the hour",
+                        "fr": "être payé à l’heure"
+                  },
+                  {
+                        "en": "to be paid monthly",
+                        "fr": "être payé au mois"
+                  },
+                  {
+                        "en": "bonus",
+                        "fr": "prime"
+                  },
+                  {
+                        "en": "benefits in kind",
+                        "fr": "avantages en nature"
+                  },
+                  {
+                        "en": "overtime",
+                        "fr": "heures supplémentaires"
+                  },
+                  {
+                        "en": "to work overtime",
+                        "fr": "faire des heures supplémentaires"
+                  },
+                  {
+                        "en": "paid leave",
+                        "fr": "congés payés"
+                  },
+                  {
+                        "en": "severance pay",
+                        "fr": "indemnité de départ"
+                  },
+                  {
+                        "en": "minimum wage",
+                        "fr": "salaire minimum"
+                  }
+            ]
+      },
+      "career": {
+            "title": "5. Carrière et contrat de travail",
+            "description": "Les mots pour parler d’évolution professionnelle, de contrat et de départ.",
+            "items": [
+                  {
+                        "en": "career",
+                        "fr": "carrière"
+                  },
+                  {
+                        "en": "career plan",
+                        "fr": "plan de carrière"
+                  },
+                  {
+                        "en": "employment contract",
+                        "fr": "contrat de travail"
+                  },
+                  {
+                        "en": "temporary contract",
+                        "fr": "contrat temporaire"
+                  },
+                  {
+                        "en": "fixed-term contract",
+                        "fr": "contrat à durée déterminée"
+                  },
+                  {
+                        "en": "permanent contract",
+                        "fr": "contrat à durée indéterminée"
+                  },
+                  {
+                        "en": "termination of contract",
+                        "fr": "rupture du contrat"
+                  },
+                  {
+                        "en": "reappointment",
+                        "fr": "renouvellement"
+                  },
+                  {
+                        "en": "career development",
+                        "fr": "évolution de carrière"
+                  },
+                  {
+                        "en": "career prospects",
+                        "fr": "perspectives de carrière"
+                  },
+                  {
+                        "en": "career goals",
+                        "fr": "objectifs professionnels"
+                  },
+                  {
+                        "en": "to start a career",
+                        "fr": "débuter une carrière"
+                  },
+                  {
+                        "en": "to quit a job",
+                        "fr": "quitter un emploi"
+                  },
+                  {
+                        "en": "to rise through the ranks",
+                        "fr": "gravir les échelons"
+                  },
+                  {
+                        "en": "to move up the ladder",
+                        "fr": "monter les échelons"
+                  },
+                  {
+                        "en": "a job with a future",
+                        "fr": "un emploi d’avenir"
+                  },
+                  {
+                        "en": "promotion",
+                        "fr": "promotion"
+                  },
+                  {
+                        "en": "professional development",
+                        "fr": "développement professionnel"
+                  }
+            ]
+      },
+      "working_time": {
+            "title": "6. Temps de travail et organisation",
+            "description": "Les expressions pour parler des horaires, pauses, congés et rythmes de travail.",
+            "items": [
+                  {
+                        "en": "working hours",
+                        "fr": "heures de travail"
+                  },
+                  {
+                        "en": "office hours",
+                        "fr": "heures de bureau"
+                  },
+                  {
+                        "en": "flexible working hours",
+                        "fr": "horaires flexibles"
+                  },
+                  {
+                        "en": "flexitime",
+                        "fr": "horaires aménagés"
+                  },
+                  {
+                        "en": "to work flexitime",
+                        "fr": "travailler en horaires aménagés"
+                  },
+                  {
+                        "en": "full time",
+                        "fr": "à temps plein"
+                  },
+                  {
+                        "en": "part time",
+                        "fr": "à temps partiel"
+                  },
+                  {
+                        "en": "half time",
+                        "fr": "à mi-temps"
+                  },
+                  {
+                        "en": "temporary employee",
+                        "fr": "intérimaire"
+                  },
+                  {
+                        "en": "public holiday",
+                        "fr": "jour férié"
+                  },
+                  {
+                        "en": "break",
+                        "fr": "pause"
+                  },
+                  {
+                        "en": "lunch break",
+                        "fr": "pause déjeuner"
+                  },
+                  {
+                        "en": "coffee break",
+                        "fr": "pause café"
+                  },
+                  {
+                        "en": "to take a day off",
+                        "fr": "prendre un jour de congé"
+                  },
+                  {
+                        "en": "remote work",
+                        "fr": "travail à distance"
+                  },
+                  {
+                        "en": "working from home",
+                        "fr": "travail à domicile"
+                  },
+                  {
+                        "en": "shift work",
+                        "fr": "travail posté"
+                  },
+                  {
+                        "en": "night shift",
+                        "fr": "équipe de nuit"
+                  }
+            ]
+      },
+      "jobs": {
+            "title": "7. Métiers des services et du tertiaire",
+            "description": "Une sélection de métiers utiles pour des stagiaires en reconversion dans le tertiaire.",
+            "items": [
+                  {
+                        "en": "CEO",
+                        "fr": "PDG"
+                  },
+                  {
+                        "en": "company manager",
+                        "fr": "chef d’entreprise"
+                  },
+                  {
+                        "en": "sales representative",
+                        "fr": "attaché commercial"
+                  },
+                  {
+                        "en": "sales and marketing employee",
+                        "fr": "commercial / employé marketing"
+                  },
+                  {
+                        "en": "office clerk",
+                        "fr": "employé de bureau"
+                  },
+                  {
+                        "en": "businessman",
+                        "fr": "homme d’affaires"
+                  },
+                  {
+                        "en": "businesswoman",
+                        "fr": "femme d’affaires"
+                  },
+                  {
+                        "en": "IT specialist",
+                        "fr": "informaticien"
+                  },
+                  {
+                        "en": "receptionist",
+                        "fr": "réceptionniste / hôtesse d’accueil"
+                  },
+                  {
+                        "en": "secretary",
+                        "fr": "secrétaire"
+                  },
+                  {
+                        "en": "headhunter",
+                        "fr": "chasseur de tête"
+                  },
+                  {
+                        "en": "accountant",
+                        "fr": "comptable"
+                  },
+                  {
+                        "en": "broker",
+                        "fr": "courtier"
+                  },
+                  {
+                        "en": "employee",
+                        "fr": "employé"
+                  },
+                  {
+                        "en": "assistant",
+                        "fr": "assistant / assistante"
+                  },
+                  {
+                        "en": "human resources assistant",
+                        "fr": "assistant RH"
+                  },
+                  {
+                        "en": "payroll officer",
+                        "fr": "gestionnaire de paie"
+                  },
+                  {
+                        "en": "administrative assistant",
+                        "fr": "assistant administratif"
+                  }
+            ]
+      },
+      "domains": {
+            "title": "8. Domaines professionnels",
+            "description": "Les secteurs et environnements de travail les plus courants.",
+            "items": [
+                  {
+                        "en": "administration",
+                        "fr": "administration"
+                  },
+                  {
+                        "en": "accounting",
+                        "fr": "comptabilité"
+                  },
+                  {
+                        "en": "finance",
+                        "fr": "finance"
+                  },
+                  {
+                        "en": "human resources",
+                        "fr": "ressources humaines"
+                  },
+                  {
+                        "en": "sales",
+                        "fr": "vente / commercial"
+                  },
+                  {
+                        "en": "marketing",
+                        "fr": "marketing"
+                  },
+                  {
+                        "en": "customer service",
+                        "fr": "service client"
+                  },
+                  {
+                        "en": "healthcare",
+                        "fr": "santé"
+                  },
+                  {
+                        "en": "education",
+                        "fr": "éducation / formation"
+                  },
+                  {
+                        "en": "transport",
+                        "fr": "transport"
+                  },
+                  {
+                        "en": "logistics",
+                        "fr": "logistique"
+                  },
+                  {
+                        "en": "real estate",
+                        "fr": "immobilier"
+                  },
+                  {
+                        "en": "insurance",
+                        "fr": "assurance"
+                  },
+                  {
+                        "en": "banking",
+                        "fr": "banque"
+                  },
+                  {
+                        "en": "retail",
+                        "fr": "commerce de détail"
+                  },
+                  {
+                        "en": "public sector",
+                        "fr": "secteur public"
+                  },
+                  {
+                        "en": "private sector",
+                        "fr": "secteur privé"
+                  }
+            ]
+      },
+      "work_phrases": {
+            "title": "9. Phrases utiles au travail",
+            "description": "Des phrases simples pour se présenter, parler de son poste ou de ses conditions de travail.",
+            "items": [
+                  {
+                        "en": "I am looking for a job.",
+                        "fr": "Je cherche un emploi."
+                  },
+                  {
+                        "en": "I would like to apply for this position.",
+                        "fr": "Je souhaiterais postuler à ce poste."
+                  },
+                  {
+                        "en": "I have an interview next week.",
+                        "fr": "J’ai un entretien la semaine prochaine."
+                  },
+                  {
+                        "en": "I work full time.",
+                        "fr": "Je travaille à temps plein."
+                  },
+                  {
+                        "en": "I work part time.",
+                        "fr": "Je travaille à temps partiel."
+                  },
+                  {
+                        "en": "I am responsible for customer service.",
+                        "fr": "Je suis responsable du service client."
+                  },
+                  {
+                        "en": "I have five years of experience.",
+                        "fr": "J’ai cinq ans d’expérience."
+                  },
+                  {
+                        "en": "I am fluent in English.",
+                        "fr": "Je parle anglais couramment."
+                  },
+                  {
+                        "en": "I am available immediately.",
+                        "fr": "Je suis disponible immédiatement."
+                  },
+                  {
+                        "en": "My salary expectations are negotiable.",
+                        "fr": "Mes prétentions salariales sont négociables."
+                  },
+                  {
+                        "en": "I would like to develop my skills.",
+                        "fr": "Je souhaiterais développer mes compétences."
+                  },
+                  {
+                        "en": "I am interested in career development.",
+                        "fr": "Je suis intéressé(e) par l’évolution professionnelle."
+                  }
+            ]
+      }
+};
+    const dialogues = {
+      "interview": [
+            {
+                  "speaker": "Recruiter",
+                  "en": "Good morning. Thank you for coming to the interview.",
+                  "fr": "Bonjour. Merci d’être venu(e) à l’entretien."
+            },
+            {
+                  "speaker": "Candidate",
+                  "en": "Good morning. Thank you for inviting me.",
+                  "fr": "Bonjour. Merci de m’avoir invité(e)."
+            },
+            {
+                  "speaker": "Recruiter",
+                  "en": "Could you tell me about your professional experience?",
+                  "fr": "Pourriez-vous me parler de votre expérience professionnelle ?"
+            },
+            {
+                  "speaker": "Candidate",
+                  "en": "I have five years of experience in customer service and administration.",
+                  "fr": "J’ai cinq ans d’expérience dans le service client et l’administration."
+            },
+            {
+                  "speaker": "Recruiter",
+                  "en": "What are your main strengths?",
+                  "fr": "Quelles sont vos principales qualités ?"
+            },
+            {
+                  "speaker": "Candidate",
+                  "en": "I am reliable, punctual and able to work under pressure.",
+                  "fr": "Je suis fiable, ponctuel(le) et capable de travailler sous pression."
+            }
+      ],
+      "salary": [
+            {
+                  "speaker": "Manager",
+                  "en": "Let’s discuss the salary and working conditions.",
+                  "fr": "Parlons du salaire et des conditions de travail."
+            },
+            {
+                  "speaker": "Candidate",
+                  "en": "Of course. Could you tell me more about the salary range?",
+                  "fr": "Bien sûr. Pourriez-vous m’en dire plus sur la fourchette salariale ?"
+            },
+            {
+                  "speaker": "Manager",
+                  "en": "The position offers a fixed salary and benefits in kind.",
+                  "fr": "Le poste propose un salaire fixe et des avantages en nature."
+            },
+            {
+                  "speaker": "Candidate",
+                  "en": "Are overtime hours paid?",
+                  "fr": "Les heures supplémentaires sont-elles rémunérées ?"
+            },
+            {
+                  "speaker": "Manager",
+                  "en": "Yes, overtime is paid according to company policy.",
+                  "fr": "Oui, les heures supplémentaires sont payées selon la politique de l’entreprise."
+            }
+      ],
+      "workday": [
+            {
+                  "speaker": "Employee",
+                  "en": "What are the working hours for this position?",
+                  "fr": "Quels sont les horaires de travail pour ce poste ?"
+            },
+            {
+                  "speaker": "Manager",
+                  "en": "Office hours are from 9 a.m. to 5 p.m., with a lunch break.",
+                  "fr": "Les heures de bureau sont de 9 h à 17 h, avec une pause déjeuner."
+            },
+            {
+                  "speaker": "Employee",
+                  "en": "Is remote work possible?",
+                  "fr": "Le télétravail est-il possible ?"
+            },
+            {
+                  "speaker": "Manager",
+                  "en": "Yes, you can work from home two days a week.",
+                  "fr": "Oui, vous pouvez travailler à domicile deux jours par semaine."
+            },
+            {
+                  "speaker": "Employee",
+                  "en": "That sounds convenient. Thank you for the information.",
+                  "fr": "Cela semble pratique. Merci pour ces informations."
+            }
+      ]
+};
+    const scenarios = [
+      {
+            "title": "Situation 1 – Postuler",
+            "prompt": "Vous souhaitez postuler à un poste d’assistant administratif. Présentez votre candidature.",
+            "model": "I would like to apply for the administrative assistant position."
+      },
+      {
+            "title": "Situation 2 – Entretien",
+            "prompt": "Le recruteur vous demande vos qualités. Répondez avec trois adjectifs professionnels.",
+            "model": "I am reliable, motivated and able to work under pressure."
+      },
+      {
+            "title": "Situation 3 – Horaires",
+            "prompt": "Vous voulez savoir si le poste permet des horaires flexibles.",
+            "model": "Could you tell me if flexible working hours are possible for this position?"
+      }
+];
+
+    const allItems = Object.values(categories).flatMap(category => category.items);
+    let currentQuestion = null;
+    let score = 0;
+    let total = 0;
+    let selectedDialogue = "interview";
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function speak(text, lang){
+      if(!("speechSynthesis" in window)){
+        alert("La synthèse vocale n'est pas disponible dans ce navigateur.");
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = lang === "en-GB" ? 0.86 : 0.94;
+      speechSynthesis.speak(utterance);
+    }
+
+    function stopAudio(){
+      if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+      }
+    }
+
+    function renderSection(key){
+      const category = categories[key];
+      const section = document.getElementById(key);
+      section.innerHTML = `
+        <div class="section-head">
+          <div>
+            <h2>${escapeHtml(category.title)}</h2>
+            <p>${escapeHtml(category.description)}</p>
+          </div>
+          <span class="count">${category.items.length} entrées</span>
+        </div>
+        <table class="vocab-table">
+          <thead>
+            <tr><th>Anglais</th><th>Français</th><th>Audio</th></tr>
+          </thead>
+          <tbody>
+            ${category.items.map(item => `
+              <tr class="vocab-row" data-search="${escapeHtml((item.en + ' ' + item.fr).toLowerCase())}">
+                <td data-label="Anglais"><span class="en">${escapeHtml(item.en)}</span></td>
+                <td data-label="Français"><span class="fr">${escapeHtml(item.fr)}</span></td>
+                <td data-label="Audio">
+                  <div class="audio-cell">
+                    <button class="sound" type="button" data-speak="${escapeHtml(item.en)}" data-lang="en-GB">🔊 EN</button>
+                    <button class="sound frbtn" type="button" data-speak="${escapeHtml(item.fr)}" data-lang="fr-FR">🔊 FR</button>
+                  </div>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAllSections(){
+      Object.keys(categories).forEach(renderSection);
+    }
+
+    function selectDialogue(key){
+      selectedDialogue = key;
+      const titles = {
+        interview: "Dialogue : entretien d’embauche",
+        salary: "Dialogue : salaire et conditions",
+        workday: "Dialogue : horaires et télétravail"
+      };
+      const lines = dialogues[key];
+      document.getElementById("dialogue-title").textContent = titles[key];
+      document.getElementById("dialogue-list").innerHTML = lines.map(line => `
+        <div class="line">
+          <div class="speaker">${escapeHtml(line.speaker)}</div>
+          <div class="line-text">
+            <strong>${escapeHtml(line.en)}</strong>
+            <span>${escapeHtml(line.fr)}</span>
+          </div>
+          <div class="audio-cell">
+            <button class="sound" data-speak="${escapeHtml(line.en)}" data-lang="en-GB">🔊 EN</button>
+            <button class="sound frbtn" data-speak="${escapeHtml(line.fr)}" data-lang="fr-FR">🔊 FR</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("play-dialogue-en").onclick = () => {
+        speak(lines.map(line => line.en).join(" "), "en-GB");
+      };
+      document.getElementById("play-dialogue-fr").onclick = () => {
+        speak(lines.map(line => line.fr).join(" "), "fr-FR");
+      };
+    }
+
+    function renderScenarios(){
+      document.getElementById("scenario-list").innerHTML = scenarios.map(scenario => `
+        <div class="scenario">
+          <h3>${escapeHtml(scenario.title)}</h3>
+          <p>${escapeHtml(scenario.prompt)}</p>
+          <button class="sound" data-speak="${escapeHtml(scenario.model)}" data-lang="en-GB">🔊 Modèle EN</button>
+          <div class="result">${escapeHtml(scenario.model)}</div>
+        </div>
+      `).join("");
+    }
+
+    function resetSearch(){
+      document.getElementById("search").value = "";
+      filterRows("");
+    }
+
+    function filterRows(query){
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll(".vocab-row").forEach(row => {
+        const haystack = row.dataset.search || "";
+        row.classList.toggle("hidden", q && !haystack.includes(q));
+      });
+    }
+
+    function shuffle(array){
+      return [...array].sort(() => Math.random() - 0.5);
+    }
+
+    function newQuestion(){
+      const item = allItems[Math.floor(Math.random() * allItems.length)];
+      currentQuestion = item;
+      document.getElementById("quiz-question").innerHTML =
+        `<strong style="font-size:1.15rem">${escapeHtml(item.en)}</strong><br>
+         <span style="color:#667085;font-size:.9rem">Quelle est la bonne traduction ?</span>`;
+
+      const wrongAnswers = shuffle(allItems.filter(x => x.fr !== item.fr)).slice(0,3);
+      const options = shuffle([item, ...wrongAnswers]);
+
+      document.getElementById("answers").innerHTML = options.map(option => `
+        <button class="answer" data-answer="${escapeHtml(option.fr)}">
+          ${escapeHtml(option.fr)}
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".answer").forEach(button => {
+        button.addEventListener("click", () => checkAnswer(button, button.dataset.answer));
+      });
+
+      document.getElementById("quiz-result").textContent = `Score : ${score} / ${total}`;
+      document.getElementById("listen-question").onclick = () => speak(item.en, "en-GB");
+    }
+
+    function checkAnswer(button, selectedFr){
+      if(!currentQuestion) return;
+
+      const buttons = document.querySelectorAll(".answer");
+      buttons.forEach(btn => btn.disabled = true);
+
+      total++;
+      if(selectedFr === currentQuestion.fr){
+        score++;
+        button.classList.add("correct");
+        document.getElementById("quiz-result").textContent =
+          `Bonne réponse ✅ Score : ${score} / ${total}`;
+      } else {
+        button.classList.add("wrong");
+        buttons.forEach(btn => {
+          if(btn.textContent.trim() === currentQuestion.fr){
+            btn.classList.add("correct");
+          }
+        });
+        document.getElementById("quiz-result").textContent =
+          `Réponse attendue : ${currentQuestion.fr}. Score : ${score} / ${total}`;
+      }
+    }
+
+    function resetQuiz(){
+      score = 0;
+      total = 0;
+      currentQuestion = null;
+      document.getElementById("quiz-question").textContent = "Cliquez sur “Nouvelle question”.";
+      document.getElementById("answers").innerHTML = "";
+      document.getElementById("quiz-result").textContent = "Score remis à zéro.";
+      document.getElementById("listen-question").onclick = () => {};
+    }
+
+    function renderFlashcards(){
+      const cards = shuffle(allItems).slice(0,12);
+      document.getElementById("flash-list").innerHTML = cards.map(item => `
+        <div class="flashcard">
+          <div class="flash-inner">
+            <div class="flash-front">
+              <strong>${escapeHtml(item.en)}</strong>
+              <button class="sound" type="button" data-speak="${escapeHtml(item.en)}" data-lang="en-GB">🔊 Écouter</button>
+            </div>
+            <div class="flash-back">
+              <strong>${escapeHtml(item.fr)}</strong>
+              <button class="sound frbtn" type="button" data-speak="${escapeHtml(item.fr)}" data-lang="fr-FR">🔊 Écouter</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".flashcard").forEach(card => {
+        card.addEventListener("click", event => {
+          if(event.target.closest("button")) return;
+          card.classList.toggle("flipped");
+        });
+      });
+    }
+
+    function buildSentence(){
+      const intent = document.getElementById("bIntent").value;
+      const topic = document.getElementById("bTopic").value.trim() || "this position";
+      const extra = document.getElementById("bExtra").value.trim();
+
+      const templates = {
+        apply: {
+          en: `I would like to apply for the ${topic} position`,
+          fr: `Je souhaiterais postuler au poste de ${topic}`
+        },
+        experience: {
+          en: `I have ${extra || "several years of experience"} in ${topic}`,
+          fr: `J’ai ${extra || "plusieurs années d’expérience"} dans le domaine suivant : ${topic}`
+        },
+        qualities: {
+          en: `I am reliable, motivated and qualified for the ${topic} position`,
+          fr: `Je suis fiable, motivé(e) et qualifié(e) pour le poste de ${topic}`
+        },
+        salary: {
+          en: `Could you tell me more about the salary for the ${topic} position?`,
+          fr: `Pourriez-vous m’en dire plus sur le salaire du poste de ${topic} ?`
+        },
+        hours: {
+          en: `Could you tell me more about the working hours for the ${topic} position?`,
+          fr: `Pourriez-vous m’en dire plus sur les horaires du poste de ${topic} ?`
+        }
+      };
+
+      let en = templates[intent].en;
+      let fr = templates[intent].fr;
+
+      if(intent === "apply" && extra){
+        en += `, as I have ${extra}`;
+        fr += `, car j’ai ${extra}`;
+      }
+
+      if(!en.endsWith(".") && !en.endsWith("?")) en += ".";
+      if(!fr.endsWith(".") && !fr.endsWith("?")) fr += ".";
+
+      const output = `EN: ${en}\n\nFR: ${fr}`;
+      document.getElementById("built-sentence").textContent = output;
+      document.getElementById("copy-note").textContent = "";
+      return en;
+    }
+
+    function speakBuiltSentence(){
+      const sentenceText = buildSentence();
+      speak(sentenceText, "en-GB");
+    }
+
+    async function copyBuiltSentence(){
+      const sentence = document.getElementById("built-sentence").textContent.trim() || buildSentence();
+      try{
+        await navigator.clipboard.writeText(sentence);
+        document.getElementById("copy-note").textContent = "Phrase copiée dans le presse-papiers ✅";
+      }catch(error){
+        document.getElementById("copy-note").textContent = "Copie automatique impossible : sélectionnez le texte manuellement.";
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const speakButton = event.target.closest("[data-speak]");
+      if(speakButton){
+        event.stopPropagation();
+        speak(speakButton.dataset.speak, speakButton.dataset.lang || "en-GB");
+      }
+
+      const dialogueButton = event.target.closest("[data-dialogue]");
+      if(dialogueButton){
+        selectDialogue(dialogueButton.dataset.dialogue);
+      }
+    });
+
+    document.getElementById("search").addEventListener("input", e => filterRows(e.target.value));
+
+    renderAllSections();
+    renderScenarios();
+    renderFlashcards();
+    selectDialogue("interview");
+    buildSentence();
+    newQuestion();
+  </script>
+</body>
+</html>
